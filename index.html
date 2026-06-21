@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio RAFF</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Quicksand', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f4f4f4;
+      color: #333;
+      line-height: 1.6;
+
+    }
+
+    header {
+      background: #1f2937;
+      color: white;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h2 {
+      font-size: 30px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 18px;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .home-img img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 6px solid #ffffff;
+      box-shadow: 0 10px 30px rgba(26, 92, 255, 0.25);
+      background-color: #ffffff;
+      transition: transform 0.3s ease;
+    }
+
+    .home-img img:hover {
+      transform: scale(1.02);
+    }
+
+    nav a:hover {
+     background-color: #1a5cff;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(26, 92, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: 10px;
+      transform: translateY(-2px); 
+    }
+    .hero {
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      font-size: 1.2rem;
+    }
+
+    .btn {
+      margin-top: 20px;
+      padding: 12px 24px;
+      background: white;
+      color: #2563eb;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn:hover {
+     background-color: #1a5cff;
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(26, 92, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: 10px;
+      transform: translateY(-3px); 
+    }
+
+    section {
+      padding: 60px 10%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2rem;
+    }
+
+    #about {
+    min-height: 100vh;
+    background: linear-gradient(
+    to bottom,
+    #f8fbff,
+    #eef5ff
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px 20px;
+    }
+
+    .about-wrapper {
+    max-width: 1000px;
+    width: 100%;
+    }
+
+    .about-title {
+    text-align: center;
+    font-size: 2.8rem;
+    color: #1a5cff;
+    margin-bottom: 40px;
+    font-weight: 700;
+    }
+
+    .about-card {
+    background: white;
+    border-radius: 30px;
+    padding: 40px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    transition: 0.4s;
+    }
+
+    .about-card:hover {
+    transform: translateY(-8px);
+    }
+
+    .about-card img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 25px;
+    }
+
+    .about-info {
+    flex: 1;
+    }
+
+    .about-info h3 {
+    font-size: 2rem;
+    color: #111827; 
+    }
+
+    .role {
+    display: inline-block;
+    margin-top: 8px;
+    background: #dbeafe;
+    color: #1a5cff;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: 600;
+    }
+
+    .about-info p {
+    margin-top: 20px;
+    color: #555;
+    line-height: 1.8;
+    }
+
+    .about-stats {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+    }
+
+    .about-stats div {
+    flex: 1;
+    text-align: center;
+    background: #f8faff;
+    padding: 20px;
+    border-radius: 20px;
+    }
+
+    .about-stats h4 {
+    font-size: 1.8rem;
+    color: #1a5cff;
+    }
+
+    .about-stats span {
+    color: #666;
+    font-size: 0.9rem;
+    }
+
+    @media(max-width:768px){
+    .about-card{
+    flex-direction: column;
+    text-align: center;
+    }
+    .about-card img{
+    width: 220px;
+    height: 220px;
+    }
+    .about-stats{
+    flex-direction: column;
+    }
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact a {
+      color: #2563eb;
+      text-decoration: none;
+      transition: all 0.3s ease-in-out;
+    }
+    .contact a:hover {
+      text-decoration: underline;
+    }
+    footer {
+      background: #1f2937;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h2>RAFF</h2>
+    <nav>
+      <a href="#about">Tentang</a>
+      <a href="#projects">Project</a>
+      <a href="#contact">Kontak</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Halo, Saya Fikri Rafif Akbar</h1>
+    <p>Student of PPLG</p>
+     <div class="home-img">
+          <img src="fikrii.jpeg"alt="Fikri.jpg" />
+    </div>
+    <a href="#projects" class="btn">Lihat Project</a>
+  </section>
+ <section id="about">
+  <div class="about-wrapper">
+
+    <h2 class="about-title">Tentang Saya</h2>
+
+    <div class="about-card">
+      <img src="fikri2.jpeg" alt="Fikri Rafif Akbar">
+
+      <div class="about-info">
+        <h3>Fikri Rafif Akbar</h3>
+        <span class="role">Student • Web Development Enthusiast</span>
+
+        <p>
+          Saya adalah siswa PPLG yang memiliki minat besar pada dunia
+          pengembangan web. Saat ini saya fokus mempelajari HTML, CSS,
+          JavaScript, dan terus mengembangkan kemampuan melalui proyek
+          pribadi serta pembelajaran di Dicoding.
+        </p>
+
+        <div class="about-stats">
+          <div>
+            <h4>1</h4>
+            <span>Tahun Belajar</span>
+          </div>
+
+          <div>
+            <h4>2</h4>
+            <span>Project</span>
+          </div>
+
+          <div>
+            <h4>∞</h4>
+            <span>Semangat</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <section id="projects">
+    <h2 class="section-title">Project Saya</h2>
+
+    <div class="projects">
+      <div class="card">
+        <h3>Landing Page</h3>
+        <p>Landing page modern untuk promosi produk atau jasa.</p>
+      </div>
+
+      <div class="card">
+        <h3>Web Portfolio RAFF</h3>
+        <p>Portfolio web untuk menambah pembelajaran.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 class="section-title">Kontak</h2>
+
+    <div class="contact">
+      <p>Email: <a href="mailto:rafyyfakbr@gmail.com">rafyyfakbr@gmail.com</a></p>
+      <p>Instagram: <a href="https://www.instagram.com/fikrirff" target="_blank">@fikrirff</a></p>
+      <p>GitHub: <a href="https://github.com/rafyyfakbr-boop" target="_blank">github.com/rafyyfakbr-boop</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Portfolio RAFF. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
